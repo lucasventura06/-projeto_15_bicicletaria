@@ -1,0 +1,42 @@
+.card-produto {
+  border: 1px solid var(--borda);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+.numero { color: var(--texto-suave); font-weight: 600; }
+.nome { font-weight: 600; letter-spacing: -0.01em; }
+.garantia {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.categoria {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.categoria-pecas { background: var(--verde-claro); color: var(--verde-escuro); }
+.categoria-acessorios { background: #fcefe1; color: #a9561a; }
+.categoria-seguranca { background: #e8eaf6; color: #3d4a8a; }
+
+.rotulo-preco {
+  display: block;
+  color: var(--texto-suave);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.preco-final { font-size: 1.7rem; font-weight: 700; color: var(--verde-escuro); letter-spacing: -0.02em; }
+.preco-original { color: var(--texto-suave); text-decoration: line-through; font-size: 0.85rem; }
+.desconto { color: var(--laranja); font-weight: 700; font-size: 0.9rem; }
+
+.btn-editar { background: var(--verde-claro); color: var(--verde-escuro); border: 0; }
+.btn-editar:hover { background: #d3e5de; color: var(--verde-escuro); }
+.btn-excluir { background: var(--vermelho-claro); color: var(--vermelho); border: 0; }
+.btn-excluir:hover { background: #f6d8d1; color: var(--vermelho); }

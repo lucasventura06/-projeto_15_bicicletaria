@@ -14,39 +14,95 @@
 
 <body>
     <main>
+      <div class="row g-4">
 
-      <section class="col-lg-8" id="secao_catalogo" aria-labelledby="titulo_catalogo">
+        <section class="col-lg-4" id="secao_cadastro" aria-labelledby="titulo_formulario">
+          
+        </section>
 
-        <div class="row g-3 mb-4">
+        <section class="col-lg-8" id="secao_catalogo" aria-labelledby="titulo_catalogo">
 
-          <div class="col-sm-8">
-            <label for="campo_busca" class="visually-hidden">Buscar produto por nome</label>
-            <input type="search" class="form-control campo-busca" id="campo_busca" placeholder="Buscar produto por nome…">
+          <div class="row g-3 mb-4">
+
+            <div class="col-sm-8">
+              <label for="campo_busca" class="visually-hidden">Buscar produto por nome</label>
+              <input type="search" class="form-control campo-busca" id="campo_busca" placeholder="Buscar produto por nome…">
+            </div>
+
+            <div class="col-sm-4">
+
+              <label for="filtro_categoria" class="visually-hidden">Filtrar por categoria</label>
+              <select class="form-select campo-busca" id="filtro_categoria">
+                <option value="">Todas as categorias</option>
+                <option value="Peças">Peças</option>
+                <option value="Acessórios">Acessórios</option>
+                <option value="Segurança">Segurança</option>
+              </select>
+
+            </div>
+
           </div>
 
-          <div class="col-sm-4">
-
-            <label for="filtro_categoria" class="visually-hidden">Filtrar por categoria</label>
-            <select class="form-select campo-busca" id="filtro_categoria">
-              <option value="">Todas as categorias</option>
-              <option value="Peças">Peças</option>
-              <option value="Acessórios">Acessórios</option>
-              <option value="Segurança">Segurança</option>
-            </select>
-
+          <div class="d-flex justify-content-between align-items-baseline mb-3">
+            <h2 class="h4 fw-bold mb-0" id="titulo_catalogo">Produtos</h2>
+            <span class="text-secondary small" id="texto_resultados">4 resultados</span>
           </div>
+
+          <div id="aviso_vazio" class="alert alert-warning d-none" role="status">Nenhum produto encontrado.</div>
+
+          <div class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-3" id="lista-produtos">
+            
+          </div>
+
+        </section>
+
+      </div>
+
+      <template id="modelo_card">
+
+        <div class="col">
+
+          <article class="card card-produto h-100">
+
+            <div class="card-body p-4 d-flex flex-column">
+
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="selo-categoria categoria"></span>
+                <small class="text-secondary numero"></small>
+              </div>
+
+              <h3 class="h5 fw-bold mb-2 nome"></h3>
+              <p class="text-secondary small mb-3 garantia"></p>
+
+              <hr class="mt-auto">
+
+              <small class="rotulo-preco">Preço final</small>
+              <div class="d-flex justify-content-between align-items-end mb-3">
+                <strong class="preco-final"></strong>
+                <div class="text-end small">
+                  <s class="text-secondary d-block preco-original"></s>
+                  <span class="selo-desconto desconto"></span>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-editar flex-fill">Editar</button>
+                <button type="button" class="btn btn-sm btn-excluir flex-fill">Excluir</button>
+              </div>
+
+            </div>
+
+          </article>
 
         </div>
 
-        <div class="d-flex justify-content-between align-items-baseline mb-3">
-          <h2 class="h4 fw-bold mb-0" id="titulo_catalogo">Produtos</h2>
-          <span class="text-secondary small" id="texto_resultados">4 resultados</span>
-        </div>
-
-        <div id="aviso_vazio" class="alert alert-warning d-none" role="status">Nenhum produto encontrado.</div>
-
-      </section>
+      </template>
 
     </main>
+
+    <script src="calculo_desconto.js"></script>
+    <script src="script.js"></script>
+    <script src="formatar_moeda.js"></script>
+    
 </body>
 </html>
