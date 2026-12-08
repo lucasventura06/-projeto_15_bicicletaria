@@ -182,7 +182,7 @@ function mostrarProduto(){
     listaProdutos.append(criarCard(produto));
   }
 
-  textoResultados.textContent = filtrados.length + "resultados";
+  textoResultados.textContent = filtrados.length + " resultados";
 
   if (filtrados.length === 0) {
     avisoVazio.classList.remove("d-none");
@@ -211,11 +211,11 @@ botaoConfirmarExclusao.addEventListener("click", function () {
   produtos = produtos.filter(function (p) { 
     return p.id !== produtoParaExcluir.id; 
   });
-  
+
   if (produtoEmEdicao === produtoParaExcluir) {
     limparFormulario();
-  }
-
+  };
+  
   produtoParaExcluir = null;
 
   modalExclusao.hide();

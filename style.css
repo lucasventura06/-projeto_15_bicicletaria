@@ -18,6 +18,8 @@
 
 body { background: var(--fundo); color: var(--texto); }
 
+html { scroll-padding-top: 5rem; }
+
 .navbar-pedal {
   background: var(--fundo);
   border-bottom: 1px solid var(--borda);
