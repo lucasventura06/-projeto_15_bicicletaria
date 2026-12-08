@@ -11,7 +11,6 @@ const botaoPrincipal = document.querySelector("#botao_principal");
 const tituloFormulario = document.querySelector("#titulo_formulario");
 const subtituloFormulario = document.querySelector("#subtitulo_formulario");
 const seloEdicao = document.querySelector("#selo_edicao");
-const alerta = document.querySelector("#alerta_geral");
 
 
 const modeloCard = document.querySelector("#modelo_card");
@@ -21,17 +20,12 @@ const listaProdutos = document.querySelector("#lista-produtos");
 const textoResultados = document.querySelector("#texto_resultados");
 const avisoVazio = document.querySelector("#aviso_vazio");
 const contadorProdutos = document.querySelector("#contador_produtos");
-const contadorTotal = document.querySelector("#contador_total");
-const contadorExibidos = document.querySelector("#contador_exibidos");
-const alertaGeral = document.querySelector("#alerta_geral");
 
 const modalExclusao = new bootstrap.Modal(document.querySelector("#modal_exclusao"));
 const nomeProdutoExclusao = document.querySelector("#nome_produto_exclusao");
 const botaoConfirmarExclusao = document.querySelector("#botao_confirmar_exclusao");
 
 let produtoParaExcluir = null;
-
-
 let produtoEmEdicao = null;
 let produtos = [];
 let proximoId = 1;
@@ -39,7 +33,7 @@ let proximoId = 1;
 function limparFormulario(){
   formulario.reset();
 
-  campoDesconto.value() = "0";
+  areaFormulario.classList.remove("modo-edicao");
 
   campoNome.classList.remove("is-invalid");
   campoCategoria.classList.remove("is-invalid");
@@ -60,11 +54,12 @@ function limparFormulario(){
 function validarFormulario() {
   let valido = true;
 
-  const preco = converterNumero(campoPreco.value.trim());
-  const desconto = converterNumero(campoDesconto.value.trim());
+  const preco = Number(campoPreco.value.trim());
+  const desconto = Number(campoDesconto.value.trim());
 
   if (campoNome.value.trim() === "") {
     campoNome.classList.add("is-invalid");
+    document.querySelector("#erro_nome").textContent = "Digite um nome válido";
     valido = false;
   } else {
     campoNome.classList.remove("is-invalid");
@@ -72,6 +67,7 @@ function validarFormulario() {
 
   if (campoGarantia.value.trim() === "") {
     campoGarantia.classList.add("is-invalid");
+    document.querySelector("#erro_garantia").textContent = "Informe a garantia.";
     valido = false;
   } else {
     campoGarantia.classList.remove("is-invalid");
@@ -79,6 +75,7 @@ function validarFormulario() {
 
   if (campoPreco.value.trim() === "" || isNaN(preco) || preco <= 0) {
     campoPreco.classList.add("is-invalid");
+    document.querySelector("#erro_preco").textContent = "Digite um preço maior que zero."
     valido = false;
   } else {
     campoPreco.classList.remove("is-invalid");
@@ -86,6 +83,7 @@ function validarFormulario() {
 
   if (campoDesconto.value.trim() === "" || isNaN(desconto) || desconto < 0 || desconto > 100) {
     campoDesconto.classList.add("is-invalid");
+    document.querySelector("#erro_desconto").textContent = "O desconto deve estar entre 0 e 100.";
     valido = false;
   } else {
     campoDesconto.classList.remove("is-invalid");
@@ -96,6 +94,8 @@ function validarFormulario() {
 
 function editarProduto(produto) {
   produtoEmEdicao = produto;
+
+  areaFormulario.classList.add("modo-edicao");
 
   campoNome.value = produto.nome;
   campoCategoria.value = produto.categoria;
@@ -114,67 +114,14 @@ function editarProduto(produto) {
 
   botaoAlternar.textContent = "Ocultar formulário";
 
-  window.location.href = "#secao_cadastro";
+  campoNome.focus();
 }
-
-formulario.addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  if (!validarFormulario()) {
-    return;
-  }
-
-  const produto = {
-    id: produtoEmEdicao ? produtoEmEdicao.id : proximoId,
-    nome: campoNome.value.trim(),
-    categoria: campoCategoria.value,
-    garantia: campoGarantia.value.trim(),
-    preco: converterNumero(campoPreco.value),
-    desconto: converterNumero(campoDesconto.value)
-  };
-
-  const precoFinal = calcularDesconto(produto.preco, produto.desconto);
-
-  if (produtoEmEdicao) {
-    const indice = produtos.findIndex(function(item) {
-      return item.id === produtoEmEdicao.id;
-    });
-
-    produtos[indice] = produto;
-    produtos.push(produto);
-    proximoId++;
-  }
-
-  limparFormulario();
-
-
-});
-
-botaoCancelar.addEventListener("click", function() {
-  limparFormulario();
-});
-
-botaoAlternar.addEventListener("click", function() {
-  areaFormulario.classList.toggle("d-none");
-
-  if (areaFormulario.classList.contains("d-none")) {
-    botaoAlternar.textContent = "Mostrar formulário";
-  } else {
-    botaoAlternar.textContent = "Ocultar formulário";
-  }
-});
-
-
-
-
-
-
 
 
 const classesCategoria = {
-  "Peças": "cat-pecas",
-  "Acessórios": "cat-acessorios",
-  "Segurança": "cat-seguranca"
+  "Peças": "categoria-pecas",
+  "Acessórios": "categoria-acessorios",
+  "Segurança": "categoria-seguranca"
 };
 
 function criarCard(produto){
@@ -250,9 +197,11 @@ function mostrarProduto(){
   }
 
   contadorProdutos.textContent = "Peças cadastradas: " + produtos.length;
-  contadorExibidos.textContent = filtrados.length;
-  contadorTotal.textContent = produtos.length;
 }
+
+botaoCancelar.addEventListener("click", function() {
+  limparFormulario();
+});
 
 botaoConfirmarExclusao.addEventListener("click", function () {
   if (produtoParaExcluir === null) {
@@ -263,17 +212,60 @@ botaoConfirmarExclusao.addEventListener("click", function () {
     return p.id !== produtoParaExcluir.id; 
   });
   
+  if (produtoEmEdicao === produtoParaExcluir) {
+    limparFormulario();
+  }
+
   produtoParaExcluir = null;
 
   modalExclusao.hide();
   mostrarProduto();
 });
 
-function editarProduto(produto){
-  
-}
-
 campoBusca.addEventListener("input", mostrarProduto);
+
 filtroCategoria.addEventListener("change", mostrarProduto);
+
+botaoAlternar.addEventListener("click", function() {
+  areaFormulario.classList.toggle("d-none");
+
+  if (areaFormulario.classList.contains("d-none")) {
+    botaoAlternar.textContent = "Mostrar formulário";
+  } else {
+    botaoAlternar.textContent = "Ocultar formulário";
+  }
+});
+
+formulario.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!validarFormulario()) {
+    return;
+  }
+
+  const produto = {
+    id: produtoEmEdicao ? produtoEmEdicao.id : proximoId,
+    nome: campoNome.value.trim(),
+    categoria: campoCategoria.value,
+    garantia: campoGarantia.value.trim(),
+    preco: Number(campoPreco.value),
+    desconto: Number(campoDesconto.value)
+  };
+
+  if (produtoEmEdicao) {
+    produtoEmEdicao.nome = produto.nome;
+    produtoEmEdicao.categoria = produto.categoria;
+    produtoEmEdicao.garantia = produto.garantia;
+    produtoEmEdicao.preco = produto.preco;
+    produtoEmEdicao.desconto = produto.desconto;
+  } else {
+    produtos.push(produto);
+    proximoId++;
+  };
+
+limparFormulario();
+mostrarProduto();
+
+});
 
 mostrarProduto();
