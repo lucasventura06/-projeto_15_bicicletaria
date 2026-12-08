@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,18 +8,124 @@
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <link href="style.css" rel="stylesheet">
 </head>
 
 <body>
-    <main>
+  <main>
+
+    <nav class="navbar navbar-expand-md navbar-pedal sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#topo">
+          <span class="logo-pedal" aria-hidden="true">🚲</span>
+          <span class="lh-1">
+            <span class="d-block fw-bold">Pedal Livre</span>
+            <small class="d-block text-secondary">Bicicletaria</small>
+          </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu_principal"
+          aria-controls="menu_principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu_principal">
+          <ul class="navbar-nav ms-md-4 me-auto">
+            <li class="nav-item"><a class="nav-link" href="#secao_cadastro">Cadastro</a></li>
+            <li class="nav-item"><a class="nav-link" href="#secao_catalogo">Catálogo</a></li>
+          </ul>
+          <span class="pill-contador mt-2 mt-md-0">
+            <span class="ponto-laranja" aria-hidden="true"></span>
+            <span id="contador_pecas">Peças cadastradas:</span>
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container pb-5" id="topo">
+
+      <header class="apresentacao">
+        <p class="apresentacao-rotulo">Catálogo de produtos</p>
+        <h1 class="apresentacao-titulo">Tudo para pedalar <span>mais longe.</span></h1>
+        <p class="apresentacao-texto">Gerencie peças, acessórios e itens de segurança em um só lugar.</p>
+      </header>
+
+      <div class="d-flex flex-wrap gap-3 mb-4 text-secondary small">
+        <span>Total cadastrado: <strong id="contador_total"></strong></span>
+        <span>Exibidos: <strong id="contador_exibidos"></strong></span>
+      </div>
+
       <div class="row g-4">
+        
+
+
+        
+
 
         <section class="col-lg-4" id="secao_cadastro" aria-labelledby="titulo_formulario">
-          
+
+          <button type="button" id="botao_alternar_formulario" class="btn btn-outline-success w-100 mb-3">Ocultar
+            formulário</button>
+
+          <div id="area_formulario" class="card card-formulario">
+            <div class="card-body p-4">
+              <span id="selo_edicao" class="badge selo-edicao mb-2 d-none">Modo de edição</span>
+              <h2 class="h4 fw-bold mb-1" id="titulo_formulario">Novo produto</h2>
+              <p class="text-secondary mb-4" id="subtitulo_formulario">Preencha os dados para cadastrar.</p>
+
+              <form id="formulario_produto" novalidate>
+
+                <div class="mb-3">
+                  <label for="campo_nome" class="form-label">Nome do produto</label>
+                  <input type="text" class="form-control" id="campo_nome" placeholder="Ex.: Corrente 9 velocidades">
+                  <div class="invalid-feedback" id="erro_nome"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="campo_categoria" class="form-label">Categoria</label>
+                  <select class="form-select" id="campo_categoria">
+                    <option value="Peças">Peças</option>
+                    <option value="Acessórios">Acessórios</option>
+                    <option value="Segurança">Segurança</option>
+                  </select>
+                  <div class="invalid-feedback" id="erro_categoria"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="campo_garantia" class="form-label">Garantia</label>
+                  <input type="text" class="form-control" id="campo_garantia" placeholder="Ex.: 6 meses">
+                  <div class="invalid-feedback" id="erro_garantia"></div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-6">
+                    <label for="campo_preco" class="form-label">Preço (R$)</label>
+                    <input type="text" inputmode="decimal" class="form-control" id="campo_preco" placeholder="0,00">
+                    <div class="invalid-feedback" id="erro_preco"></div>
+                  </div>
+                  <div class="col-6">
+                    <label for="campo_desconto" class="form-label">Desconto (%)</label>
+                    <input type="text" inputmode="decimal" class="form-control" id="campo_desconto" placeholder="0%" >
+                    <div class="invalid-feedback" id="erro_desconto"></div>
+                  </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-pedal" id="botao_principal">Cadastrar produto</button>
+                  <button type="button" class="btn btn-outline-secondary d-none" id="botao_cancelar_edicao">Cancelar
+                    edição</button>
+                </div>
+              </form>
+            </div>
+          </div>
         </section>
+
+
+  
+
 
         <section class="col-lg-8" id="secao_catalogo" aria-labelledby="titulo_catalogo">
 
@@ -26,7 +133,8 @@
 
             <div class="col-sm-8">
               <label for="campo_busca" class="visually-hidden">Buscar produto por nome</label>
-              <input type="search" class="form-control campo-busca" id="campo_busca" placeholder="Buscar produto por nome…">
+              <input type="search" class="form-control campo-busca" id="campo_busca"
+                placeholder="Buscar produto por nome…">
             </div>
 
             <div class="col-sm-4">
@@ -51,7 +159,7 @@
           <div id="aviso_vazio" class="alert alert-warning d-none" role="status">Nenhum produto encontrado.</div>
 
           <div class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-3" id="lista-produtos">
-            
+
           </div>
 
         </section>
@@ -132,4 +240,5 @@
     <script src="formatar_moeda.js"></script>
     
 </body>
+
 </html>
