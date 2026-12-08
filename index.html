@@ -15,7 +15,6 @@
 </head>
 
 <body>
-  <main>
 
     <nav class="navbar navbar-expand-md navbar-pedal sticky-top">
       <div class="container">
@@ -39,7 +38,7 @@
           </ul>
           <span class="pill-contador mt-2 mt-md-0">
             <span class="ponto-laranja" aria-hidden="true"></span>
-            <span id="contador_pecas">Peças cadastradas:</span>
+            <span id="contador_produtos">Peças cadastradas:</span>
           </span>
         </div>
       </div>
@@ -53,18 +52,8 @@
         <p class="apresentacao-texto">Gerencie peças, acessórios e itens de segurança em um só lugar.</p>
       </header>
 
-      <div class="d-flex flex-wrap gap-3 mb-4 text-secondary small">
-        <span>Total cadastrado: <strong id="contador_total"></strong></span>
-        <span>Exibidos: <strong id="contador_exibidos"></strong></span>
-      </div>
-
       <div class="row g-4">
         
-
-
-        
-
-
         <section class="col-lg-4" id="secao_cadastro" aria-labelledby="titulo_formulario">
 
           <button type="button" id="botao_alternar_formulario" class="btn btn-outline-success w-100 mb-3">Ocultar
@@ -103,12 +92,12 @@
                 <div class="row g-3 mb-4">
                   <div class="col-6">
                     <label for="campo_preco" class="form-label">Preço (R$)</label>
-                    <input type="text" inputmode="decimal" class="form-control" id="campo_preco" placeholder="0,00">
+                    <input type="number" inputmode="decimal" class="form-control" id="campo_preco" placeholder="0,00">
                     <div class="invalid-feedback" id="erro_preco"></div>
                   </div>
                   <div class="col-6">
                     <label for="campo_desconto" class="form-label">Desconto (%)</label>
-                    <input type="text" inputmode="decimal" class="form-control" id="campo_desconto" placeholder="0%" >
+                    <input type="number" inputmode="decimal" class="form-control" id="campo_desconto" min="0" max="100" step="any" placeholder="0%" >
                     <div class="invalid-feedback" id="erro_desconto"></div>
                   </div>
                 </div>
@@ -122,10 +111,6 @@
             </div>
           </div>
         </section>
-
-
-  
-
 
         <section class="col-lg-8" id="secao_catalogo" aria-labelledby="titulo_catalogo">
 
@@ -235,9 +220,9 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="calculo_desconto.js"></script>
-    <script src="script.js"></script>
-    <script src="formatar_moeda.js"></script>
+    <script src="scripts/calculo_desconto.js"></script>
+    <script src="scripts/formatar_moeda.js"></script>
+    <script src="scripts/script.js"></script>
     
 </body>
 

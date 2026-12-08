@@ -118,8 +118,6 @@ body { background: var(--fundo); color: var(--texto); }
 .garantia {
   color: var(--texto-suave);
   font-size: 0.9rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--borda);
 }
 
 .categoria {
